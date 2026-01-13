@@ -1,0 +1,361 @@
+/* ===== YouTube Live Notifier UI ===== */
+
+.yln-page{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 16px;
+}
+
+/* Notifications card */
+.yln-list{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.yln-list-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.yln-list-title{
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.yln-empty{
+  padding: 12px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px dashed #e5e7eb;
+  color: #6b7280;
+}
+
+/* Notification items */
+.yln-ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.yln-li{
+  border: 1px solid #eef2f7;
+  border-radius: 14px;
+  padding: 12px 12px;
+  background: #fff;
+  position: relative;
+}
+
+.yln-li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  height:100%;
+  width:4px;
+  border-radius: 14px 0 0 14px;
+  background:#22c55e; /* default */
+}
+
+.yln-type-ended::before{ background:#10b981; }
+.yln-type-live::before{ background:#ef4444; }
+.yln-type-soon::before{ background:#f59e0b; }
+.yln-type-info::before{ background:#3b82f6; }
+
+.yln-li-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.yln-li-title{
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0;
+}
+
+.yln-li-msg{
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.35;
+  margin-top: 4px;
+}
+
+.yln-li-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.yln-scheduled{
+  font-size: 12px;
+  color:#6b7280;
+}
+.yln-scheduled span{
+  color:#111827;
+  font-weight:600;
+}
+
+/* badges */
+.yln-badge{
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.yln-badge-upcoming{
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+.yln-badge-live{
+  background: rgba(239, 68, 68, 0.12);
+  color: #991b1b;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* View button */
+.yln-view-btn{
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #111827, #000);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all .2s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,.15);
+}
+.yln-view-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+  background: linear-gradient(135deg, #000, #111827);
+}
+
+/* ===== Embed (Video Only) ===== */
+.yln-embed-card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  max-width: 900px;
+  margin: 18px auto 0;
+}
+
+.yln-embed{
+  aspect-ratio: 16 / 9;
+  background:#000;
+  width:100%;
+}
+.yln-embed iframe{
+  width: 100%;
+  height: 100%;
+  display:block;
+  border:0;
+}
+
+/* Offline placeholder */
+.yln-live-offline{
+  max-width: 760px;
+  margin: 14px auto;
+  padding: 14px 16px;
+  border:1px dashed #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  color:#6b7280;
+  text-align:center;
+}
+
+
+/* ===== Gallery Layout ===== */
+.yln-gallery-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.yln-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* ===== Card ===== */
+.yln-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  transition: transform .2s ease;
+}
+
+.yln-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== Thumbnail ===== */
+.yln-thumb {
+  position: relative;
+  background: #000;
+}
+
+.yln-thumb img {
+  width: 100%;
+  display: block;
+}
+
+
+
+/* ===== Card Body ===== */
+.yln-card-body {
+  padding: 14px;
+}
+
+.yln-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.yln-card-time {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+/* Button */
+.yln-view-btn {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #111827;
+  color: #fff;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.yln-view-btn:hover {
+  background: #000;
+}
+
+
+.yln-live-not-running {
+  opacity: 0.55;
+  filter: grayscale(100%);
+}
+.yln-live-not-running .yln-live-badge {
+  background: #6b7280;
+  content: "OFFLINE";
+}
+
+
+
+/* ===============================
+   YLN Toast Notification
+   Bottom-right corner popup
+================================ */
+
+.yln-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 360px;
+  width: calc(100% - 40px);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  z-index: 999999;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: all .25s ease;
+  border-left: 4px solid #2563eb; /* default blue */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+.yln-toast.is-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+/* Types */
+.yln-toast.yln-type-live {
+  border-left-color: #16a34a; /* green */
+}
+
+.yln-toast.yln-type-ended {
+  border-left-color: #dc2626; /* red */
+}
+.yln-toast.yln-type-soon {
+  border-left-color: #f59e0b; /* yellow */
+}
+/* Title */
+.yln-toast-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+/* Message */
+.yln-toast-msg {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+/* Actions */
+.yln-toast-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.yln-toast-actions a {
+  font-size: 13px;
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.yln-toast-actions a:hover {
+  text-decoration: underline;
+}
+
+.yln-toast-close {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.yln-toast-close:hover {
+  background: #f3f4f6;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .yln-toast {
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+  }
+}
